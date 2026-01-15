@@ -1,0 +1,29 @@
+---
+import AdminLayout from "../../../layouts/AdminLayout.astro"
+const resp = await fetch("http://localhost:3000/products");
+const json = await resp.json();  
+const products = json.data;  
+---
+
+<AdminLayout>
+    <div class="flex justify-between items-center">
+        <h2>ini Data Products</h2>
+    </div>
+
+    <table>
+        <thead>
+            <tr>
+                <th>Name</th>
+                <th>Harga</th>
+            </tr>
+        </thead>
+        <tbody>
+            {products.map((product:any) => (
+                <tr>
+                    <td>{product.name}</td>
+                    <td>{product.price}</td>
+                </tr>
+            ))}
+        </tbody>
+    </table>
+</AdminLayout>
